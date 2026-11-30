@@ -79,7 +79,7 @@ diagrams/              PNG diagrams used in the report
 output/                saved program output
 documentation report/  Word report (and data.json used to build it)
 docs/                  presentation guide, GitHub steps, checklist
-screenshots/           the S1-S10 screenshots used in the report
+screenshots/           the S1-S11 screenshots used in the report
 ```
 
 ## Screenshots
@@ -98,6 +98,11 @@ Each screenshot shows the command and its output in the same window.
 | S8 | `screenshots/S8_main_menu.png` | Main menu |
 | S9 | `screenshots/S9_run_all.png` | Option 5 (Run ALL problems) finishing |
 | S10 | `screenshots/S10_invalid_input.png` | Invalid input handled |
+| S11 | `screenshots/S11_github_repo.png` | Repository page on GitHub with the pushed folders |
+
+## Repository
+
+<https://github.com/EssenceShady/DCOMP320-Data-Structure-Group-G-ProjectS>
 
 ## Submission
 
