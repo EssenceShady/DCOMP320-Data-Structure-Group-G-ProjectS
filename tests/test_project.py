@@ -1,0 +1,173 @@
+"""
+Automated tests for the DCOMP320 final project.
+
+Run from the project root:
+
+    python -m unittest discover -s tests -v
+
+The tests check the same results that are written in the report:
+the 2^n - 1 move formula, the four traversals, the Huffman codes and
+encoded length, and the Dijkstra/Prim results for Figure 1 and Figure 2.
+"""
+import os
+import sys
+import unittest
+
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+sys.path.insert(0, SRC)
+
+from stack import Stack                      # noqa: E402
+import tower_of_hanoi as hanoi               # noqa: E402
+import tree_traversals as tt                 # noqa: E402
+import huffman as hf                         # noqa: E402
+import graphs as gr                          # noqa: E402
+
+
+class TestStack(unittest.TestCase):
+    def test_lifo_order(self):
+        s = Stack()
+        for x in (1, 2, 3):
+            s.push(x)
+        self.assertEqual(s.pop(), 3)
+        self.assertEqual(s.pop(), 2)
+        self.assertEqual(s.peek(), 1)
+        self.assertEqual(s.size(), 1)
+        self.assertFalse(s.is_empty())
+        self.assertEqual(s.to_list(), [1])
+
+    def test_empty_stack_errors(self):
+        s = Stack()
+        self.assertTrue(s.is_empty())
+        with self.assertRaises(IndexError):
+            s.pop()
+        with self.assertRaises(IndexError):
+            s.peek()
+
+
+class TestTowerOfHanoi(unittest.TestCase):
+    def test_move_count_formula(self):
+        for n in range(1, 9):
+            self.assertEqual(len(hanoi.solve(n)), 2 ** n - 1)
+
+    def test_every_move_is_legal_and_finished(self):
+        n = 6
+        pegs = {"A": list(range(n, 0, -1)), "B": [], "C": []}
+        for disk, frm, to in hanoi.solve(n):
+            self.assertEqual(pegs[frm][-1], disk, "must move the top disk")
+            if pegs[to]:
+                self.assertGreater(pegs[to][-1], disk, "big disk on small disk")
+            pegs[to].append(pegs[frm].pop())
+        self.assertEqual(pegs["A"], [])
+        self.assertEqual(pegs["B"], [])
+        self.assertEqual(pegs["C"], list(range(n, 0, -1)))
+
+    def test_custom_pegs(self):
+        moves = hanoi.solve(3, source="X", target="Z", spare="Y")
+        self.assertEqual(len(moves), 7)
+        self.assertEqual(moves[3], (3, "X", "Z"))
+        self.assertEqual(moves[-1], (1, "X", "Z"))
+
+
+class TestTreeTraversals(unittest.TestCase):
+    PRE = [1, 2, 4, 8, 16, 17, 9, 18, 19, 5, 10, 20, 21, 11, 22, 23,
+           3, 6, 12, 24, 25, 13, 26, 27, 7, 14, 28, 29, 15, 30, 31]
+    IN = [16, 8, 17, 4, 18, 9, 19, 2, 20, 10, 21, 5, 22, 11, 23,
+          1, 24, 12, 25, 6, 26, 13, 27, 3, 28, 14, 29, 7, 30, 15, 31]
+    POST = [16, 17, 8, 18, 19, 9, 4, 20, 21, 10, 22, 23, 11, 5, 2,
+            24, 25, 12, 26, 27, 13, 6, 28, 29, 14, 30, 31, 15, 7, 3, 1]
+
+    def setUp(self):
+        self.root = tt.build_tree()
+
+    def collect(self, fn):
+        out = []
+        fn(self.root, out)
+        return out
+
+    def test_tree_has_31_nodes(self):
+        def count(node):
+            return 0 if node is None else 1 + count(node.left) + count(node.right)
+        self.assertEqual(count(self.root), 31)
+
+    def test_recursive_traversals(self):
+        self.assertEqual(self.collect(tt.preorder), self.PRE)
+        self.assertEqual(self.collect(tt.inorder), self.IN)
+        self.assertEqual(self.collect(tt.postorder), self.POST)
+        self.assertEqual(tt.levelorder(self.root), list(range(1, 32)))
+
+    def test_iterative_matches_recursive(self):
+        self.assertEqual(tt.preorder_iter(self.root), self.PRE)
+        self.assertEqual(tt.inorder_iter(self.root), self.IN)
+        self.assertEqual(tt.postorder_iter(self.root), self.POST)
+
+
+class TestHuffman(unittest.TestCase):
+    FREQS = {"a": 2, "b": 4, "c": 8, "d": 16, "e": 16}
+
+    def setUp(self):
+        self.root = hf.build_huffman(self.FREQS, verbose=False)
+        self.codes = hf.make_codes(self.root)
+
+    def test_expected_codes(self):
+        self.assertEqual(self.codes, {"e": "0", "d": "11", "c": "101",
+                                      "a": "1000", "b": "1001"})
+
+    def test_prefix_free(self):
+        words = list(self.codes.values())
+        for w in words:
+            for other in words:
+                if w is not other:
+                    self.assertFalse(other.startswith(w), f"{w} is a prefix of {other}")
+
+    def test_encoded_length(self):
+        text = "".join(s * f for s, f in self.FREQS.items())
+        bits = hf.encode(text, self.codes)
+        self.assertEqual(len(text), 46)
+        self.assertEqual(len(bits), 96)
+        self.assertEqual(len(text) * 3, 138)
+
+    def test_decode_round_trip(self):
+        text = "eabccddea"
+        self.assertEqual(hf.decode(hf.encode(text, self.codes), self.root), text)
+
+    def test_tree_weights_add_up(self):
+        self.assertEqual(self.root.freq, sum(self.FREQS.values()))
+
+
+class TestGraphs(unittest.TestCase):
+    FIG1_DIST = {"A": 0, "B": 12, "C": 14, "D": 4, "E": 17, "F": 8,
+                 "G": 7, "H": 13, "I": 16, "J": 19, "K": 10, "L": 20}
+    FIG2_DIST = {"A": 0, "B": 2, "C": 5, "D": 7, "E": 11,
+                 "F": 23, "G": 11, "H": 18, "I": 9, "J": 10}
+
+    def test_figure1_dijkstra(self):
+        dist, prev = gr.dijkstra(gr.FIG1_VERTICES, gr.FIG1_EDGES, "A", verbose=False)
+        self.assertEqual(dist, self.FIG1_DIST)
+        self.assertEqual(gr.build_path(prev, "L"), ["A", "D", "H", "E", "J", "L"])
+
+    def test_figure1_prim(self):
+        mst, total = gr.prim(gr.FIG1_VERTICES, gr.FIG1_EDGES, "A", verbose=False)
+        self.assertEqual(total, 35)
+        self.assertEqual(len(mst), len(gr.FIG1_VERTICES) - 1)
+
+    def test_figure2_dijkstra(self):
+        dist, prev = gr.dijkstra(gr.FIG2_VERTICES, gr.FIG2_EDGES, "A", verbose=False)
+        self.assertEqual(dist, self.FIG2_DIST)
+        self.assertEqual(gr.build_path(prev, "F"), ["A", "B", "C", "F"])
+
+    def test_figure2_prim(self):
+        mst, total = gr.prim(gr.FIG2_VERTICES, gr.FIG2_EDGES, "A", verbose=False)
+        self.assertEqual(total, 42)
+        self.assertEqual(len(mst), len(gr.FIG2_VERTICES) - 1)
+
+    def test_adjacency_matrix_is_symmetric(self):
+        for vertices, edges in ((gr.FIG1_VERTICES, gr.FIG1_EDGES),
+                                (gr.FIG2_VERTICES, gr.FIG2_EDGES)):
+            m = gr.adjacency_matrix(vertices, edges)
+            for i, u in enumerate(vertices):
+                for j, v in enumerate(vertices):
+                    self.assertEqual(m[i][j], m[j][i], f"{u}-{v} not symmetric")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
