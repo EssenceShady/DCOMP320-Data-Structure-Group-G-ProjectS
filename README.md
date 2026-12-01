@@ -73,7 +73,7 @@ All 22 tests should pass. They cover:
 | Tree traversals | all four orders on the report tree (31 nodes), iterative stack/queue versions match the recursive ones |
 | Huffman | the exact codes e=0, d=11, c=101, a=1000, b=1001, prefix-free property, 96 bits vs 138, decode round-trip |
 | Graphs | Dijkstra distances and paths, Prim totals and edge counts for Figure 1 and Figure 2, symmetric matrices |
-| User input | a wrong menu key or disk count prints a message and asks again; end of input or Ctrl+C exits with "Goodbye." instead of a traceback |
+| User input | a wrong menu key or disk count prints a message and asks again; `b`/`back` at the disk prompt returns to the menu; end of input or Ctrl+C exits with "Goodbye." instead of a traceback |
 
 ## Key results
 
