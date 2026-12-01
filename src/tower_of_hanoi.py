@@ -49,16 +49,39 @@ def show_steps(n, source="A", target="C", spare="B"):
     return moves
 
 
+def read_disks():
+    """Ask until the answer is a whole number from 1 to 10.
+
+    Returns None when the user types b/back or the input ends, which sends
+    them back to the menu. str.isdigit() is not enough here: characters such
+    as '²' pass isdigit() but int() rejects them, and a 5000-digit string is
+    past Python's int-conversion limit. Both used to crash the program.
+    """
+    while True:
+        try:
+            raw = input("Enter number of disks n (1-10): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return None
+        if raw.lower() in ("b", "back"):
+            print("Back to the menu.")
+            return None
+        try:
+            n = int(raw)
+        except ValueError:
+            n = None
+        if n is not None and 1 <= n <= 10:
+            return n
+        print("Please type a whole number from 1 to 10, or b to go back.")
+
+
 def run():
     print("=" * 60)
     print("PROBLEM 1: TOWER OF HANOI (Recursion)")
     print("=" * 60)
-    while True:
-        raw = input("Enter number of disks n (1-10): ").strip()
-        if raw.isdigit() and 1 <= int(raw) <= 10:
-            n = int(raw)
-            break
-        print("Please type a whole number from 1 to 10.")
+    n = read_disks()
+    if n is None:
+        return
     show_steps(n)
 
 

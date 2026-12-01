@@ -3,15 +3,19 @@ Automated tests for the DCOMP320 final project.
 
 Run from the project root:
 
-    python -m unittest discover -s tests -v
+    py -m unittest discover -s tests -v
 
 The tests check the same results that are written in the report:
 the 2^n - 1 move formula, the four traversals, the Huffman codes and
-encoded length, and the Dijkstra/Prim results for Figure 1 and Figure 2.
+encoded length, the Dijkstra/Prim results for Figure 1 and Figure 2,
+and that bad input is answered with feedback instead of a crash.
 """
+import contextlib
+import io
 import os
 import sys
 import unittest
+from unittest import mock
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 sys.path.insert(0, SRC)
@@ -21,6 +25,7 @@ import tower_of_hanoi as hanoi               # noqa: E402
 import tree_traversals as tt                 # noqa: E402
 import huffman as hf                         # noqa: E402
 import graphs as gr                          # noqa: E402
+import main as app                           # noqa: E402
 
 
 class TestStack(unittest.TestCase):
@@ -167,6 +172,49 @@ class TestGraphs(unittest.TestCase):
             for i, u in enumerate(vertices):
                 for j, v in enumerate(vertices):
                     self.assertEqual(m[i][j], m[j][i], f"{u}-{v} not symmetric")
+
+
+class TestInputHandling(unittest.TestCase):
+    """Wrong input must get a message and a retry, never a traceback."""
+
+    def test_menu_rejects_bad_choice_and_retries(self):
+        with mock.patch("builtins.input", side_effect=["abc", "9", "0"]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            app.main()
+        self.assertIn("Invalid choice, try again.", out.getvalue())
+        self.assertIn("Goodbye.", out.getvalue())
+
+    def test_menu_exits_cleanly_when_input_closes_or_ctrl_c(self):
+        for stop in (EOFError, KeyboardInterrupt):
+            with self.subTest(stop=stop.__name__), \
+                    mock.patch("builtins.input", side_effect=stop), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                app.main()
+            self.assertIn("Goodbye.", out.getvalue())
+
+    def test_hanoi_rejects_bad_disk_counts(self):
+        # '²' passes str.isdigit() but int() rejects it, and a 5000-digit
+        # number is past Python's int-conversion limit: both used to crash.
+        bad = ["abc", "", "0", "11", "1.5", "\u00b2", "1" * 5000]
+        with mock.patch("builtins.input", side_effect=bad + ["3"]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(hanoi.read_disks(), 3)
+        self.assertEqual(
+            out.getvalue().count("Please type a whole number from 1 to 10, or b to go back."),
+            len(bad))
+
+    def test_hanoi_goes_back_to_menu(self):
+        for typed in ("b", "B", "back", " Back "):
+            with self.subTest(typed=typed), \
+                    mock.patch("builtins.input", return_value=typed), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertIsNone(hanoi.read_disks())
+            self.assertIn("Back to the menu.", out.getvalue())
+        for stop in (EOFError, KeyboardInterrupt):
+            with self.subTest(stop=stop.__name__), \
+                    mock.patch("builtins.input", side_effect=stop), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertIsNone(hanoi.read_disks())
 
 
 if __name__ == "__main__":

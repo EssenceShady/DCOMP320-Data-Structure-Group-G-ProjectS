@@ -25,7 +25,11 @@ MENU = """
 def main():
     while True:
         print(MENU)
-        choice = input("Choose an option: ").strip()
+        try:
+            choice = input("Choose an option: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGoodbye.")
+            break
         if choice == "1":
             tower_of_hanoi.run()
         elif choice == "2":

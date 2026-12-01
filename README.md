@@ -40,6 +40,13 @@ py main.py
 
 Pick 1 to 4 for one problem, or 5 to run all of them. For Problem 1 type the number of disks (1 to 10).
 
+Wrong input never crashes the program. A key outside 1-5 or 0 prints
+`Invalid choice, try again.` and shows the menu again; a disk count that is not a
+whole number from 1 to 10 prints `Please type a whole number from 1 to 10, or b to
+go back.` and asks again. At the disk prompt, `b` (or `back`) returns to the menu
+without running the problem. Every problem finishes back at the menu, so you can
+try another one; 0 exits, and so does closing the input or pressing Ctrl+C.
+
 Optional: redraw the report diagrams (needs `pip install matplotlib`):
 
 ```
@@ -57,7 +64,7 @@ so a change that breaks a behaviour is caught straight away. From the project ro
 py -m unittest discover -s tests -v
 ```
 
-All 18 tests should pass. They cover:
+All 22 tests should pass. They cover:
 
 | Module | What is checked |
 |---|---|
@@ -66,6 +73,7 @@ All 18 tests should pass. They cover:
 | Tree traversals | all four orders on the report tree (31 nodes), iterative stack/queue versions match the recursive ones |
 | Huffman | the exact codes e=0, d=11, c=101, a=1000, b=1001, prefix-free property, 96 bits vs 138, decode round-trip |
 | Graphs | Dijkstra distances and paths, Prim totals and edge counts for Figure 1 and Figure 2, symmetric matrices |
+| User input | a wrong menu key or disk count prints a message and asks again; end of input or Ctrl+C exits with "Goodbye." instead of a traceback |
 
 ## Key results
 

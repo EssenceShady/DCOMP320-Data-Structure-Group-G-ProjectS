@@ -13,7 +13,7 @@
 
 ## Code
 - [x] `py main.py` runs option 5 with no errors (checked on the group laptop)
-- [x] Automated test suite added in `tests/` - `py -m unittest discover -s tests -v` (18 tests, all pass)
+- [x] Automated test suite added in `tests/` - `py -m unittest discover -s tests -v` (22 tests, all pass)
 - [ ] Every member can explain every file (read Project Summary guide.pdf first)
 
 ## Members' guide
