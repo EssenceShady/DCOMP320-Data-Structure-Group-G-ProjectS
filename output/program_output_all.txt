@@ -1,6 +1,6 @@
 
 ==============================================
- DCOMP320 FINAL PROJECT - GROUP PROJECT
+ DCOMP320 FINAL PROJECT - GROUP G PROJECT
 ==============================================
  1. Problem 1 - Tower of Hanoi (Recursion)
  2. Problem 2 - Binary Tree Traversals
@@ -193,7 +193,7 @@ Prim's minimum spanning tree from A
 Note: Figure 2 has no vertex L, so the A-to-L path applies to Figure 1 only.
 
 ==============================================
- DCOMP320 FINAL PROJECT - GROUP PROJECT
+ DCOMP320 FINAL PROJECT - GROUP G PROJECT
 ==============================================
  1. Problem 1 - Tower of Hanoi (Recursion)
  2. Problem 2 - Binary Tree Traversals

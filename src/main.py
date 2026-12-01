@@ -2,7 +2,7 @@
 main.py  -  DCOMP320 Data Structures and Algorithms Final Project
 Tower of Hanoi | Tree Traversals | Huffman Coding | Dijkstra and Prim
 
-Run:  python main.py
+Run:  py main.py
 """
 import tower_of_hanoi
 import tree_traversals
@@ -11,7 +11,7 @@ import graphs
 
 MENU = """
 ==============================================
- DCOMP320 FINAL PROJECT - GROUP PROJECT
+ DCOMP320 FINAL PROJECT - GROUP G PROJECT
 ==============================================
  1. Problem 1 - Tower of Hanoi (Recursion)
  2. Problem 2 - Binary Tree Traversals

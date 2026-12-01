@@ -29,9 +29,13 @@ Examiner: Amandus Benjamin Coker | Semester 03 & 05 | Submission: Week 4
 
 Needs Python 3.8 or newer. No extra packages are needed to run the problems.
 
+On Windows the commands below use `py`, the Python launcher (the `python` command
+can be hijacked by the Microsoft Store stub). On macOS or Linux replace `py` with
+`python3`.
+
 ```
 cd src
-python main.py
+py main.py
 ```
 
 Pick 1 to 4 for one problem, or 5 to run all of them. For Problem 1 type the number of disks (1 to 10).
@@ -40,8 +44,8 @@ Optional: redraw the report diagrams (needs `pip install matplotlib`):
 
 ```
 cd src
-python make_diagrams.py
-python export_data.py
+py make_diagrams.py
+py export_data.py
 ```
 
 ## Tests
@@ -50,7 +54,7 @@ An automated test suite checks the algorithms against results worked out by hand
 so a change that breaks a behaviour is caught straight away. From the project root:
 
 ```
-python -m unittest discover -s tests -v
+py -m unittest discover -s tests -v
 ```
 
 All 18 tests should pass. They cover:
@@ -78,8 +82,9 @@ tests/                 automated test suite (unittest)
 diagrams/              PNG diagrams used in the report
 output/                saved program output
 documentation report/  Word report (and data.json used to build it)
-docs/                  presentation guide, GitHub steps, checklist
+docs/                  presentation guide and final checklist
 screenshots/           the S1-S11 screenshots used in the report
+Project Summary guide.pdf  eight-page plain-language guide for every member
 ```
 
 ## Screenshots
@@ -99,6 +104,13 @@ Each screenshot shows the command and its output in the same window.
 | S9 | `screenshots/S9_run_all.png` | Option 5 (Run ALL problems) finishing |
 | S10 | `screenshots/S10_invalid_input.png` | Invalid input handled |
 | S11 | `screenshots/S11_github_repo.png` | Repository page on GitHub with the pushed folders |
+
+## Documentation
+
+- `Project Summary guide.pdf` - eight pages covering how the system works, how to run it, what Problems 1 to 4 do, what to expect from option 5, and who explains what.
+- `documentation report/DCOMP320_Final_Project_Report.docx` - the full Word report.
+- `docs/PRESENTATION_GUIDE.md` - what each member says and does during the presentation.
+- `docs/FINAL_CHECKLIST.md` - submission checklist.
 
 ## Repository
 

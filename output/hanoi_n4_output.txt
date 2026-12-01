@@ -1,6 +1,6 @@
 
 ==============================================
- DCOMP320 FINAL PROJECT - GROUP PROJECT
+ DCOMP320 FINAL PROJECT - GROUP G PROJECT
 ==============================================
  1. Problem 1 - Tower of Hanoi (Recursion)
  2. Problem 2 - Binary Tree Traversals
@@ -33,7 +33,7 @@ Move  15: disk 1 B -> C   A:[]   B:[]   C:[4, 3, 2, 1]
 Total moves = 15  (formula 2^4 - 1 = 15)
 
 ==============================================
- DCOMP320 FINAL PROJECT - GROUP PROJECT
+ DCOMP320 FINAL PROJECT - GROUP G PROJECT
 ==============================================
  1. Problem 1 - Tower of Hanoi (Recursion)
  2. Problem 2 - Binary Tree Traversals
