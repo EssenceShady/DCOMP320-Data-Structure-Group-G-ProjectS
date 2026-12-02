@@ -18,7 +18,7 @@ Each member presents and runs their own part. Suggested split (change it to matc
 4. Say the complexity.
 5. Take questions.
 
-Tip for the live demo: `py src/gui.py --problem graphs` opens the window with that problem already run, so there is nothing to type in front of the class. The window prints the same text as the console, so the numbers you rehearsed are unchanged.
+Tip for the live demo: `py src/gui.py --problem graphs` opens the dashboard and brings up the Dijkstra & Prim window already showing the Figure 1 path, so there is nothing to type in front of the class. The numbers come from the same `graphs` module, so what you rehearsed is unchanged.
 
 ## Plain-language ideas and likely questions
 

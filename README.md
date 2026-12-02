@@ -24,7 +24,7 @@ Examiner: Amandus Benjamin Coker | Semester 03 & 05 | Submission: Week 4
 | 3 | Huffman coding (a,b,c,d,e = 2,4,8,16,16) | Greedy algorithm, min-heap | `src/huffman.py` |
 | 4 | Dijkstra and Prim (Figure 1 and Figure 2) | Weighted graphs | `src/graphs.py` |
 | - | Stack class used by the above | Stack (LIFO) | `src/stack.py` |
-| - | Graphical front end (optional) | Tkinter GUI over the same modules | `src/gui.py` |
+| - | Dashboard front end | Tkinter GUI with a window for each problem | `src/gui.py` |
 
 ## How to run
 
@@ -41,22 +41,24 @@ py main.py
 
 Pick 1 to 4 for one problem, or 5 to run all of them. For Problem 1 type the number of disks (1 to 10).
 
-### Graphical window (optional)
+### Dashboard (graphical front end)
 
-The same four problems also run in a window, using Tkinter from the standard
+The same four problems also run in a dashboard, using Tkinter from the standard
 library, so there is nothing to install. From the project root:
 
 ```
 py src/gui.py
 ```
 
-The left side lists Problems 1 to 4 and Run All Problems, the box at the top sets
-the number of disks, and the main panel shows the full output. Clear Output empties
-the panel and Save Output writes it to a text file. Alt+1 to Alt+5 run a problem
-and Ctrl+S saves. A disk count outside 1 to 10 shows
-`Please type a whole number from 1 to 10.` and keeps the window open.
+The sidebar opens the Dashboard, the four problems, Run All, Output History and
+Settings. Each problem opens its own window with an interactive drawing and its
+results. The dashboard's 1-10 dropdown sets the number of disks, and Run All
+Problems (Option 5) runs all four in order on a progress board with a live run
+log. Output History keeps every run in the session, and Settings changes the
+output font size. Alt+1 to Alt+5 open a problem; a disk count outside 1 to 10
+still shows `Please type a whole number from 1 to 10.` and keeps the program open.
 
-To open the window with a problem already run:
+To open the dashboard with a problem already shown:
 
 ```
 py src/gui.py --problem all --disks 3
@@ -88,7 +90,7 @@ so a change that breaks a behaviour is caught straight away. From the project ro
 py -m unittest discover -s tests -v
 ```
 
-All 27 tests should pass. They cover:
+All 31 tests should pass. They cover:
 
 | Module | What is checked |
 |---|---|
@@ -98,7 +100,7 @@ All 27 tests should pass. They cover:
 | Huffman | the exact codes e=0, d=11, c=101, a=1000, b=1001, prefix-free property, 96 bits vs 138, decode round-trip |
 | Graphs | Dijkstra distances and paths, Prim totals and edge counts for Figure 1 and Figure 2, symmetric matrices |
 | User input | a wrong menu key or disk count prints a message and asks again; `b`/`back` at the disk prompt returns to the menu; end of input or Ctrl+C exits with "Goodbye." instead of a traceback |
-| Graphical window | the disk box accepts 1-10 and rejects everything else with the same message; window output is identical to the console run; unknown problem names are rejected |
+| Graphical window | `parse_disks` accepts 1-10 and rejects everything else with the same message; window output is identical to the console run; `hanoi_states`, `huffman_tables`, `traversal_results` and `figure_summary` match the modules; unknown problem names are rejected |
 
 ## Key results
 
@@ -137,12 +139,12 @@ Each screenshot shows the command and its output in the same window.
 | S9 | `screenshots/S9_run_all.png` | Option 5 (Run ALL problems) finishing |
 | S10 | `screenshots/S10_invalid_input.png` | Invalid input handled |
 | S11 | `screenshots/S11_github_repo.png` | Repository page on GitHub with the pushed folders |
-| S12 | `screenshots/S12_gui_main.png` | Graphical window at start-up |
-| S13 | `screenshots/S13_gui_run_all.png` | Graphical window after Run All Problems (n = 3) |
+| S12 | `screenshots/S12_gui_main.png` | Dashboard: sidebar, problem cards, disk control and Run All |
+| S13 | `screenshots/S13_gui_run_all.png` | Run All Problems window (n = 3) with progress board and run log |
 
 ## Documentation
 
-- `Project Summary guide.pdf` - nine pages covering how the system works, how to run it (console and window), what Problems 1 to 4 do, what to expect from option 5, and who explains what.
+- `Project Summary guide.pdf` - nine pages covering how the system works, how to run it (console and dashboard), what Problems 1 to 4 do, what to expect from option 5, and who explains what.
 - `documentation report/DCOMP320_Final_Project_Report.docx` - the full Word report.
 - `docs/PRESENTATION_GUIDE.md` - what each member says and does during the presentation.
 - `docs/FINAL_CHECKLIST.md` - submission checklist.

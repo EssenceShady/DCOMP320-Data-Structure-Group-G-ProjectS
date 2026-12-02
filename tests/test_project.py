@@ -253,5 +253,52 @@ class TestGui(unittest.TestCase):
             gui.collect_output("nope")
 
 
+class TestGuiHelpers(unittest.TestCase):
+    """The dashboard rebuilds the same results the console prints."""
+
+    def test_hanoi_states_are_legal_and_finish(self):
+        for n in range(1, 6):
+            with self.subTest(n=n):
+                moves, frames = gui.hanoi_states(n)
+                self.assertEqual(len(moves), 2 ** n - 1)
+                self.assertEqual(len(frames), len(moves) + 1)
+                self.assertEqual(frames[0], {"A": list(range(n, 0, -1)),
+                                             "B": [], "C": []})
+                self.assertEqual(frames[-1], {"A": [], "B": [],
+                                              "C": list(range(n, 0, -1))})
+                for state in frames:
+                    for peg in state.values():
+                        self.assertEqual(peg, sorted(peg, reverse=True),
+                                         "a larger disk cannot sit on a smaller one")
+
+    def test_huffman_tables_match_console(self):
+        root, table, total = gui.huffman_tables()
+        self.assertEqual(table, {"e": "0", "d": "11", "c": "101",
+                                 "a": "1000", "b": "1001"})
+        self.assertEqual(total, 96)
+        self.assertEqual(root.freq, 46)
+
+    def test_traversal_results_are_consistent(self):
+        results = gui.traversal_results()
+        self.assertEqual(list(results), ["Pre-order", "In-order",
+                                         "Post-order", "Level-order"])
+        for name, (rec, itr) in results.items():
+            if name != "Level-order":
+                self.assertEqual(rec, itr, "%s recursive != iterative" % name)
+            self.assertEqual(len(rec), 31)
+        self.assertEqual(results["Level-order"][0], list(range(1, 32)))
+
+    def test_figure_summary_matches_console(self):
+        fig1 = gui.figure_summary(1)
+        self.assertEqual(fig1["path"], ["A", "D", "H", "E", "J", "L"])
+        self.assertEqual(fig1["cost"], 20)
+        self.assertEqual(fig1["total"], 35)
+        self.assertEqual(len(fig1["mst"]), len(fig1["vertices"]) - 1)
+        fig2 = gui.figure_summary(2)
+        self.assertEqual(fig2["cost"], 10)
+        self.assertEqual(fig2["total"], 42)
+        self.assertEqual(len(fig2["mst"]), len(fig2["vertices"]) - 1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
