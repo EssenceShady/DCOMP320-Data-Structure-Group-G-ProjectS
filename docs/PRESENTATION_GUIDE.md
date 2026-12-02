@@ -18,6 +18,8 @@ Each member presents and runs their own part. Suggested split (change it to matc
 4. Say the complexity.
 5. Take questions.
 
+Tip for the live demo: `py src/gui.py --problem graphs` opens the window with that problem already run, so there is nothing to type in front of the class. The window prints the same text as the console, so the numbers you rehearsed are unchanged.
+
 ## Plain-language ideas and likely questions
 
 **Stack.** Last in, first out, like a pile of plates. We used it for the Hanoi pegs, iterative traversals and rebuilding paths. Push, pop, peek are all O(1).

@@ -26,6 +26,7 @@ import tree_traversals as tt                 # noqa: E402
 import huffman as hf                         # noqa: E402
 import graphs as gr                          # noqa: E402
 import main as app                           # noqa: E402
+import gui                                   # noqa: E402
 
 
 class TestStack(unittest.TestCase):
@@ -215,6 +216,41 @@ class TestInputHandling(unittest.TestCase):
                     mock.patch("builtins.input", side_effect=stop), \
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertIsNone(hanoi.read_disks())
+
+
+class TestGui(unittest.TestCase):
+    """The window must show exactly what the console shows, with the same checks."""
+
+    def test_parse_disks_accepts_valid_values(self):
+        self.assertEqual(gui.parse_disks("3"), 3)
+        self.assertEqual(gui.parse_disks(" 10 "), 10)
+        self.assertEqual(gui.parse_disks(1), 1)
+
+    def test_parse_disks_rejects_bad_values(self):
+        for bad in ("abc", "", "0", "11", "1.5", "\u00b2", "1" * 5000):
+            with self.subTest(bad=bad[:6]):
+                with self.assertRaises(ValueError) as ctx:
+                    gui.parse_disks(bad)
+                self.assertEqual(str(ctx.exception), gui.DISK_MESSAGE)
+
+    def test_collect_output_shows_all_four_problems(self):
+        text = gui.collect_output("all", 3)
+        for marker in ("PROBLEM 1: TOWER OF HANOI", "Total moves = 7",
+                       "PROBLEM 2: BINARY TREE TRAVERSALS",
+                       "PROBLEM 3: HUFFMAN CODING", "96 bits",
+                       "PROBLEM 4: DIJKSTRA'S AND PRIM'S ALGORITHMS",
+                       "MST total cost: 35", "MST total cost: 42"):
+            self.assertIn(marker, text)
+
+    def test_collect_output_matches_module_printing(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            hanoi.run(4)
+        self.assertEqual(gui.collect_output("hanoi", 4), buf.getvalue())
+
+    def test_collect_output_rejects_unknown_problem(self):
+        with self.assertRaises(ValueError):
+            gui.collect_output("nope")
 
 
 if __name__ == "__main__":

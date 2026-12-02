@@ -75,13 +75,15 @@ def read_disks():
         print("Please type a whole number from 1 to 10, or b to go back.")
 
 
-def run():
+def run(n=None):
+    """Print one full Hanoi run. `n` lets the GUI skip the disk prompt."""
     print("=" * 60)
     print("PROBLEM 1: TOWER OF HANOI (Recursion)")
     print("=" * 60)
-    n = read_disks()
     if n is None:
-        return
+        n = read_disks()
+        if n is None:
+            return
     show_steps(n)
 
 
