@@ -30,16 +30,22 @@ Examiner: Amandus Benjamin Coker | Semester 03 & 05 | Submission: Week 4
 
 Needs Python 3.8 or newer. No extra packages are needed to run the problems.
 
-On Windows the commands below use `py`, the Python launcher (the `python` command
-can be hijacked by the Microsoft Store stub). On macOS or Linux replace `py` with
-`python3`.
+From the project root (the folder your IDE opens):
 
 ```
-cd src
 py main.py
 ```
 
-Pick 1 to 4 for one problem, or 5 to run all of them. For Problem 1 type the number of disks (1 to 10).
+The root `main.py` is a small launcher that forwards to `src/main.py`, so the
+menu works from the root, from inside `src`, or from an IDE **Run** button.
+Pick 1 to 4 for one problem, or 5 to run all of them. For Problem 1 type the
+number of disks (1 to 10).
+
+On Windows `py` is the Python launcher. The `python` command can be hijacked by
+the Microsoft Store stub; if it answers "Python was not found", select the real
+interpreter in your IDE, or use the project's `.venv` (VS Code picks it up
+automatically, then `python main.py` works in its terminal). On macOS or Linux
+replace `py` with `python3`.
 
 ### Dashboard (graphical front end)
 
@@ -112,6 +118,7 @@ All 31 tests should pass. They cover:
 ## Folder layout
 
 ```
+main.py                launcher so `py main.py` works from the project root
 src/                   Python code
 tests/                 automated test suite (unittest)
 diagrams/              PNG diagrams used in the report
